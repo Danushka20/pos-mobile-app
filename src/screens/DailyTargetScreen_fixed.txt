@@ -1,0 +1,30 @@
+  gradeStatDivider: {
+    width: 1,
+    height: 30,
+  },
+  gradeBreakdownList: {
+    marginTop: SPACING.lg,
+    gap: SPACING.sm,
+  },
+  gradeBreakdownItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.md,
+    borderRadius: BORDER_RADIUS.md,
+  },
+  gradeBreakdownName: {
+    fontSize: TYPOGRAPHY.body2.fontSize,
+    fontWeight: '600',
+    flex: 1,
+  },
+  gradeBreakdownHours: {
+    fontSize: TYPOGRAPHY.body1.fontSize,
+    fontWeight: '700',
+  },
+  activeLabel: {
+    fontSize: TYPOGRAPHY.caption2.fontSize,
+    fontWeight: '700',
+  },
+});

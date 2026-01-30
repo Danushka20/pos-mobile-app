@@ -1,0 +1,24 @@
+<svg width="250" height="250" viewBox="0 0 250 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="125" cy="125" r="120" fill="#F3F4F6" opacity="0.5"/>
+  
+  <!-- 404 Text -->
+  <text x="125" y="90" font-size="72" font-weight="bold" text-anchor="middle" fill="#3B82F6" font-family="Poppins, sans-serif">
+    404
+  </text>
+  
+  <!-- Error Icon (Exclamation Mark in Circle) -->
+  <circle cx="125" cy="160" r="30" fill="#EF4444" opacity="0.1" stroke="#EF4444" stroke-width="2"/>
+  <text x="125" y="172" font-size="48" font-weight="bold" text-anchor="middle" fill="#EF4444" font-family="Arial, sans-serif">
+    !
+  </text>
+  
+  <!-- Decorative WiFi Icon with slash -->
+  <g opacity="0.6">
+    <!-- WiFi arcs -->
+    <path d="M 100 140 Q 110 130 125 130 Q 140 130 150 140" stroke="#9CA3AF" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 95 155 Q 110 140 125 140 Q 140 140 155 155" stroke="#9CA3AF" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Slash line -->
+    <line x1="80" y1="180" x2="170" y2="100" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

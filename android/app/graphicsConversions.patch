@@ -1,0 +1,9 @@
+--- a/react/renderer/core/graphicsConversions.h
++++ b/react/renderer/core/graphicsConversions.h
+@@ -77,7 +77,7 @@ inline folly::dynamic toDynamic(const YogaValue& value) {
+     case YogaUnit::Percent:
+-      return std::format("{}%", dimension.value);
++      return folly::to<std::string>(folly::format("{}%", dimension.value));
+     default:
+       return folly::dynamic::object();
+   }

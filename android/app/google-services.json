@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "880604636407",
+    "project_id": "sky-study-709ba",
+    "storage_bucket": "sky-study-709ba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:880604636407:android:890c2985edca1e8baf1ff2",
+        "android_client_info": {
+          "package_name": "com.study_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "880604636407-38fm1usj4n2mhfljmu3ohqtv4c1tgkd2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6pPqebSO5gRl2kdLUaJhsZS3sO9aS1s0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "880604636407-38fm1usj4n2mhfljmu3ohqtv4c1tgkd2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

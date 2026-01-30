@@ -3,6 +3,69 @@ apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
 /**
+ * Gradle task to patch React Native headers for NDK 26.1 compatibility
+ */
+task patchReactNativeHeaders {
+    doLast {
+        println "Patching React Native headers for NDK 26.1 compatibility..."
+        
+        // Find graphicsConversions.h in the gradle cache
+        def userHome = System.getProperty("user.home")
+        // Target the transforms directory specifically to be faster and more accurate
+        def transformsDir = new File("${userHome}/.gradle/caches/8.13/transforms")
+        
+        if (!transformsDir.exists()) {
+            println "Warning: Gradle transforms directory not found at ${transformsDir.absolutePath}"
+            // Fallback to general cache if specific version not found
+            transformsDir = new File("${userHome}/.gradle/caches")
+        }
+        
+        // Recursively find all graphicsConversions.h files
+        transformsDir.eachDirRecurse { dir ->
+            dir.eachFile { file ->
+                if (file.name == "graphicsConversions.h" && file.isFile()) {
+                    try {
+                        def content = file.text
+                        
+                        // Only patch if it contains the problematic code
+                        if (content.contains("std::format")) {
+                            println "Patching: ${file.absolutePath}"
+                            
+                            // Replace std::format with std::ostringstream implementation
+                            // Using regex to be more robust against whitespace
+                            content = content.replaceAll(
+                                /return std::format\("\{\}%", dimension\.value\);/,
+                                'std::ostringstream oss; oss << dimension.value << "%"; return oss.str();'
+                            )
+                            
+                            // Ensure sstream is included
+                            if (!content.contains("#include <sstream>")) {
+                                content = "#include <sstream>\n" + content
+                            }
+                            
+                            // Mark as patched
+                            content = '// PATCHED_FOR_NDK26\n' + content
+                            
+                            file.text = content
+                            println "✓ Successfully patched: ${file.name}"
+                        }
+                    } catch (Exception e) {
+                        println "Warning: Could not patch ${file.absolutePath}: ${e.message}"
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Hook into the build process - patch before CMake configuration
+tasks.whenTaskAdded { task ->
+    if (task.name.contains('CMake') || task.name.contains('cmake')) {
+        task.dependsOn patchReactNativeHeaders
+    }
+}
+
+/**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
  */
@@ -78,12 +141,33 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.study_app"
+    
+    // Add fonts support
+    sourceSets {
+        main {
+            assets.srcDirs += '../../src/assets/fonts/'
+        }
+    }
+    
     defaultConfig {
         applicationId "com.study_app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        externalNativeBuild {
+            cmake {
+                // RN 0.82.1 + NDK 26.1 compatibility workaround
+                arguments "-DCMAKE_CXX_STANDARD=20", "-DCMAKE_CXX_STANDARD_REQUIRED=ON", "-DCMAKE_CXX_FLAGS=-Wno-error=format -Wno-error=unknown-warning-option -fno-strict-aliasing"
+            }
+        }
+    }
+    
+    // Configure CMake version
+    externalNativeBuild {
+        cmake {
+            version "3.22.1"
+        }
     }
     signingConfigs {
         debug {
